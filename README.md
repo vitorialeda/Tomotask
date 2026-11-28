@@ -38,6 +38,7 @@ src-tauri/src/
   commands.rs  comandos chamados pelo widget
 src/           widget.ts, pet.ts (só desenha), bubble.ts (balão)
 public/pet/    sheet.png (spritesheet) + pet.json (animações e comportamentos)
+public/fonts/  Pixelify Sans, fonte pixel do balão (licença SIL OFL)
 scripts/gen-placeholder.mjs   gera o pet placeholder
 ```
 

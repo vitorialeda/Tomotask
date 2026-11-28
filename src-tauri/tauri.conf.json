@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PettyTask",
+  "version": "0.1.0",
+  "identifier": "com.pettytask.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "widget",
+        "create": false,
+        "url": "widget.html",
+        "title": "PettyTask",
+        "width": 300,
+        "height": 440,
+        "minWidth": 240,
+        "minHeight": 220,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "skipTaskbar": true,
+        "alwaysOnBottom": true,
+        "resizable": true,
+        "maximizable": false,
+        "minimizable": false,
+        "dragDropEnabled": false,
+        "visible": false
+      },
+      {
+        "label": "pet",
+        "create": false,
+        "url": "pet.html",
+        "title": "PettyTask Pet",
+        "width": 160,
+        "height": 80,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": true,
+        "resizable": false,
+        "focus": false,
+        "focusable": false,
+        "dragDropEnabled": false,
+        "visible": true
+      },
+      {
+        "label": "bubble",
+        "create": false,
+        "url": "bubble.html",
+        "title": "PettyTask Bubble",
+        "width": 240,
+        "height": 110,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "skipTaskbar": true,
+        "alwaysOnTop": true,
+        "resizable": false,
+        "focus": false,
+        "focusable": false,
+        "dragDropEnabled": false,
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

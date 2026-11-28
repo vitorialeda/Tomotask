@@ -1,0 +1,105 @@
+{
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "frameCount": 8,
+  "scale": 2,
+
+  "actions": {
+    "stand": [
+      { "frame": 0, "ticks": 60 },
+      { "frame": 7, "ticks": 3 },
+      { "frame": 0, "ticks": 45 },
+      { "frame": 7, "ticks": 3 }
+    ],
+    "walk": [
+      { "frame": 1, "ticks": 4, "speed": 1 },
+      { "frame": 0, "ticks": 4, "speed": 1 },
+      { "frame": 2, "ticks": 4, "speed": 1 },
+      { "frame": 0, "ticks": 4, "speed": 1 }
+    ],
+    "sit": [{ "frame": 3, "ticks": 100 }],
+    "sleep": [{ "frame": 4, "ticks": 100 }],
+    "talk": [
+      { "frame": 5, "ticks": 7 },
+      { "frame": 0, "ticks": 7 }
+    ],
+    "run": [
+      { "frame": 1, "ticks": 2, "speed": 2.5 },
+      { "frame": 0, "ticks": 2, "speed": 2.5 },
+      { "frame": 2, "ticks": 2, "speed": 2.5 },
+      { "frame": 0, "ticks": 2, "speed": 2.5 }
+    ],
+    "jump": [{ "frame": 6, "ticks": 100 }],
+    "dragged": [{ "frame": 6, "ticks": 100 }],
+    "fall": [{ "frame": 6, "ticks": 100 }]
+  },
+
+  "behaviors": [
+    { "action": "walk", "weight": 45, "minTicks": 75, "maxTicks": 250 },
+    { "action": "stand", "weight": 25, "minTicks": 50, "maxTicks": 150 },
+    { "action": "sit", "weight": 20, "minTicks": 125, "maxTicks": 375 },
+    { "action": "sleep", "weight": 3, "minTicks": 250, "maxTicks": 500 }
+  ],
+
+  "physics": {
+    "gravity": 0.5,
+    "airResistance": 0.02,
+    "bounce": 0.5,
+    "hop": 4,
+    "floorBounce": 0.35,
+    "bounceMinSpeed": 3,
+    "groundFriction": 0.8,
+    "squash": 0.3
+  },
+
+  "speech": {
+    "remind": {
+      "gentle": [
+        "Psiu... lembra dessa?",
+        "Só passando pra lembrar:",
+        "Quando der, tem essa aqui:",
+        "Ei, a próxima da lista é:"
+      ],
+      "normal": [
+        "Ainda falta:",
+        "Bora? Próxima tarefa:",
+        "Que tal agora?",
+        "Tô de olho, hein:",
+        "Não esquece:"
+      ],
+      "insistent": [
+        "De novo eu! Ainda falta:",
+        "Essa aqui tá esperando faz tempo:",
+        "Não vou desistir de você:",
+        "Última chamada (mentira, eu volto):",
+        "Faz só um pedacinho dessa?"
+      ]
+    },
+    "welcomeBack": [
+      "Voltou! Ainda falta:",
+      "Ah, oi! Lembra dessa?",
+      "Bem-vindo de volta! Próxima:",
+      "Descansou? Bora nessa:"
+    ],
+    "newTop": [
+      "Anotado! Primeira da fila:",
+      "Nova prioridade, entendi:",
+      "Ok, foco nessa agora:"
+    ],
+    "done": [
+      "Boa! Uma a menos 🎉 Agora:",
+      "Mandou bem! Próxima:",
+      "Isso aí! Seguindo pra:",
+      "Riscada! ✨ Agora vem:"
+    ],
+    "allDone": [
+      "Acabou tudo! 🎉",
+      "Lista zerada! Merece um descanso ✨",
+      "Tudo feito! Que orgulho 🐾"
+    ],
+    "empty": [
+      "Lista vazia! Pode descansar 🎉",
+      "Nada pendente por aqui ✨"
+    ]
+  }
+}

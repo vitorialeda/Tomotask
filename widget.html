@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PettyTask</title>
+    <link rel="stylesheet" href="/src/widget.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header data-tauri-drag-region>
+        <canvas id="avatar" width="32" height="32" aria-hidden="true"></canvas>
+        <h1 data-tauri-drag-region>Tarefas</h1>
+        <span id="count" class="count" data-tauri-drag-region></span>
+      </header>
+
+      <form id="add-form" autocomplete="off">
+        <input id="add-input" type="text" maxlength="200" placeholder="Nova tarefa… (Enter)" />
+      </form>
+
+      <section class="list-wrap">
+        <ul id="pending" class="list"></ul>
+        <p id="empty" class="empty" hidden>Nada pendente.<br />O pet agradece 🐾</p>
+
+        <details id="done-section" class="done-section" hidden>
+          <summary>Feitas <span id="done-count"></span></summary>
+          <ul id="done" class="list"></ul>
+          <button id="clear-done" type="button" class="link">Limpar feitas</button>
+        </details>
+      </section>
+
+      <footer>
+        <label>
+          Lembrar a cada
+          <select id="interval">
+            <option value="5">5 min</option>
+            <option value="10">10 min</option>
+            <option value="15">15 min</option>
+            <option value="20">20 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">1 hora</option>
+          </select>
+        </label>
+        <span id="status" class="status"></span>
+      </footer>
+      <div id="grip" class="grip" title="Redimensionar"></div>
+    </main>
+    <script type="module" src="/src/widget.ts"></script>
+  </body>
+</html>

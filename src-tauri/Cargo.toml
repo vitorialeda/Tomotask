@@ -1,11 +1,11 @@
 [package]
-name = "pettytask"
+name = "tomotask"
 version = "0.1.0"
 description = "Lista de tarefas na área de trabalho com um pet que te lembra da próxima"
 edition = "2021"
 
 [lib]
-name = "pettytask_lib"
+name = "tomotask_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

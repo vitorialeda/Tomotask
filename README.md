@@ -1,4 +1,4 @@
-# PettyTask
+# Tomotask
 
 Lista de tarefas presa na área de trabalho + um pet que anda pela tela (sempre
 visível) e, de tempos em tempos, lembra da **primeira tarefa pendente** da lista.
@@ -25,7 +25,7 @@ Requisitos: Node, Rust (rustup) e Visual Studio Build Tools com "C++ para deskto
   pegá-lo com o mouse e arremessá-lo.
 - **Bandeja** (ícone perto do relógio): Lembrar agora, Pausar lembretes,
   Esconder o pet, Sair.
-- Dados em `%APPDATA%\com.pettytask.app\data.json`.
+- Dados em `%APPDATA%\com.tomotask.app\data.json`.
 
 ## Estrutura
 

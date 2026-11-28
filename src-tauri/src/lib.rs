@@ -50,7 +50,7 @@ pub fn run() {
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("erro ao iniciar o PettyTask");
+        .expect("erro ao iniciar o Tomotask");
 }
 
 /// Widget de tarefas: restaura posição/tamanho, prende na área de trabalho e
@@ -121,7 +121,7 @@ fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
     let menu = Menu::with_items(app, &[&remind, &pause, &hide, &sep, &quit])?;
 
     let mut tray = TrayIconBuilder::with_id("main")
-        .tooltip("PettyTask")
+        .tooltip("Tomotask")
         .menu(&menu)
         .show_menu_on_left_click(true);
     if let Some(icon) = app.default_window_icon() {

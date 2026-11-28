@@ -1,4 +1,4 @@
-//! Persistência: tarefas + configurações em %APPDATA%/com.pettytask.app/data.json
+//! Persistência: tarefas + configurações em %APPDATA%/com.tomotask.app/data.json
 
 use serde::{Deserialize, Serialize};
 use std::fs;
@@ -75,6 +75,7 @@ impl AppState {
     pub fn load(dir: PathBuf) -> Self {
         let _ = fs::create_dir_all(&dir);
         let path = dir.join("data.json");
+        migrate_old_name(&dir, &path);
         let data = match fs::read_to_string(&path) {
             Ok(s) => match serde_json::from_str::<Data>(s.trim_start_matches('\u{feff}')) {
                 Ok(d) => d,
@@ -122,4 +123,18 @@ pub fn now_ms() -> u64 {
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0)
+}
+
+/// O app se chamava PettyTask e guardava os dados em `com.pettytask.app`.
+/// Na primeira execução como Tomotask, copia de lá (a pasta antiga fica
+/// intacta, como backup).
+fn migrate_old_name(dir: &std::path::Path, path: &std::path::Path) {
+    if path.exists() {
+        return;
+    }
+    if let Some(old) = dir.parent().map(|p| p.join("com.pettytask.app").join("data.json")) {
+        if old.exists() {
+            let _ = fs::copy(&old, path);
+        }
+    }
 }

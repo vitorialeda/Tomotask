@@ -60,7 +60,6 @@ function itemEl(task: Task, isTop: boolean): HTMLLIElement {
   if (!task.done) {
     const handle = document.createElement("span");
     handle.className = "handle";
-    handle.textContent = "⋮⋮";
     handle.title = "Arraste para reordenar";
     handle.addEventListener("mousedown", () => (li.draggable = true));
     li.append(handle);
@@ -71,7 +70,7 @@ function itemEl(task: Task, isTop: boolean): HTMLLIElement {
   check.className = "check";
   check.type = "button";
   check.title = task.done ? "Desmarcar" : "Marcar como feita";
-  check.textContent = task.done ? "✓" : "";
+  check.setAttribute("aria-label", check.title);
   check.addEventListener("click", () => call("set_done", { id: task.id, done: !task.done }));
 
   const body = document.createElement("div");
@@ -85,7 +84,9 @@ function itemEl(task: Task, isTop: boolean): HTMLLIElement {
   if (isTop) {
     const hint = document.createElement("div");
     hint.className = "hint";
-    hint.textContent = "🐾 o pet vai te lembrar desta";
+    const paw = document.createElement("span");
+    paw.className = "icon paw";
+    hint.append(paw, "próximo lembrete");
     body.append(hint);
   }
 
@@ -93,7 +94,7 @@ function itemEl(task: Task, isTop: boolean): HTMLLIElement {
   del.className = "delete";
   del.type = "button";
   del.title = "Excluir";
-  del.textContent = "×";
+  del.setAttribute("aria-label", "Excluir");
   del.addEventListener("click", () => call("delete_task", { id: task.id }));
 
   li.append(check, body, del);

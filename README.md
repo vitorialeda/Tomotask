@@ -17,9 +17,10 @@ Requisitos: Node, Rust (rustup) e Visual Studio Build Tools com "C++ para deskto
 
 ## Como usar
 
-- **Widget** (canto superior direito): Enter adiciona, duplo clique edita, ⋮⋮
-  arrasta para reordenar. A ordem é a prioridade; a primeira pendente é a que o
-  pet lembra. O cabeçalho arrasta a janela e o canto inferior direito a redimensiona.
+- **Objetivos do dia** (canto superior direito): Enter adiciona, duplo clique
+  edita, a alça de pontinhos à esquerda arrasta para reordenar. A ordem é a
+  prioridade; a primeira pendente é a que o pet lembra. O cabeçalho arrasta a
+  janela e o canto inferior direito a redimensiona.
 - **Pet**: anda, senta e cochila em cima da barra de tarefas. Dorme se você ficar
   3 min sem mexer no PC e some sozinho quando há um app em tela cheia. Dá para
   pegá-lo com o mouse e arremessá-lo.

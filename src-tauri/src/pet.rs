@@ -487,12 +487,12 @@ impl Engine {
             .get(&action)
             .map(|p| p.iter().any(|p| p.speed != 0.0))
             .unwrap_or(false);
-        if moves && self.rand_u32() % 2 == 0 {
+        if moves && self.rand_u32().is_multiple_of(2) {
             self.facing_right = !self.facing_right;
         }
     }
 
-    fn to_idle(&mut self) {
+    fn enter_idle(&mut self) {
         self.mode = Mode::Idle;
         self.pick_behavior();
     }
@@ -523,7 +523,7 @@ impl Engine {
             state.save_if_dirty();
         }
         // 5x por segundo: percebe mudanças na lista e no relógio.
-        if self.tick % 5 == 0 {
+        if self.tick.is_multiple_of(5) {
             self.observe_tasks(&state);
             self.check_timer(&state);
         }
@@ -668,7 +668,7 @@ impl Engine {
             }
         }
         if self.bubble_left == 0 {
-            self.to_idle();
+            self.enter_idle();
         }
     }
 
@@ -916,7 +916,7 @@ impl Engine {
             (_, None) => {
                 // Nada para lembrar (lista esvaziou no caminho).
                 self.hide_bubble();
-                self.to_idle();
+                self.enter_idle();
                 return;
             }
             (Reason::WelcomeBack, Some(t)) => (Pool::WelcomeBack, Some(t.clone())),
@@ -1008,7 +1008,7 @@ impl Engine {
         self.delivering = None;
         self.hide_bubble();
         if matches!(self.mode, Mode::Approaching { .. } | Mode::Talking) {
-            self.to_idle();
+            self.enter_idle();
         }
     }
 

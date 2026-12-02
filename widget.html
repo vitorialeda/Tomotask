@@ -2,15 +2,21 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <title>PettyTask</title>
+    <title>Tomotask</title>
+    <link rel="preload" href="/fonts/pixelify-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pixelify-sans-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pixelify-sans-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/pixel.css" />
     <link rel="stylesheet" href="/src/widget.css" />
   </head>
   <body>
-    <main class="card">
+    <main class="card pixel-frame">
       <header data-tauri-drag-region>
         <canvas id="avatar" width="32" height="32" aria-hidden="true"></canvas>
-        <h1 data-tauri-drag-region>Tarefas</h1>
-        <span id="count" class="count" data-tauri-drag-region></span>
+        <div class="heading" data-tauri-drag-region>
+          <h1 data-tauri-drag-region>Objetivos do dia</h1>
+          <span id="count" class="count" data-tauri-drag-region></span>
+        </div>
       </header>
 
       <form id="add-form" autocomplete="off">
@@ -19,7 +25,7 @@
 
       <section class="list-wrap">
         <ul id="pending" class="list"></ul>
-        <p id="empty" class="empty" hidden>Nada pendente.<br />O pet agradece 🐾</p>
+        <p id="empty" class="empty" hidden>Nada pendente.<br />O pet agradece <span class="icon paw" aria-hidden="true"></span></p>
 
         <details id="done-section" class="done-section" hidden>
           <summary>Feitas <span id="done-count"></span></summary>

@@ -1,0 +1,83 @@
+/* Base pixel art compartilhada pelo widget e pelo balão.
+   Unidade do desenho: 2px (igual ao scale 2 do pet). Bordas, cantos, ícones e
+   espaçamentos usam múltiplos dela para cair na grade e não borrar. */
+
+/* Pixelify Sans (SIL OFL 1.1, ver public/fonts/PixelifySans-OFL.txt).
+   O desenho dela fica nítido em múltiplos de 16px. */
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: block;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("/fonts/pixelify-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* Moldura com cantos em degrau (2 pixels) e borda de 1 pixel.
+   Usa var(--edge) na borda e var(--bg) no fundo; ::before é a borda e ::after
+   o fundo, atrás do conteúdo. */
+.pixel-frame {
+  position: relative;
+  isolation: isolate;
+}
+.pixel-frame::before,
+.pixel-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.pixel-frame::before {
+  inset: 0;
+  background: var(--edge);
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 2px,
+    calc(100% - 2px) 2px,
+    calc(100% - 2px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 2px) calc(100% - 4px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 4px) calc(100% - 2px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 2px),
+    2px calc(100% - 2px),
+    2px calc(100% - 4px),
+    0 calc(100% - 4px),
+    0 4px,
+    2px 4px,
+    2px 2px,
+    4px 2px
+  );
+}
+.pixel-frame::after {
+  inset: 2px;
+  background: var(--bg);
+  clip-path: polygon(
+    2px 0,
+    calc(100% - 2px) 0,
+    calc(100% - 2px) 2px,
+    100% 2px,
+    100% calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 100%,
+    2px 100%,
+    2px calc(100% - 2px),
+    0 calc(100% - 2px),
+    0 2px,
+    2px 2px
+  );
+}

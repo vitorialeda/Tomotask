@@ -65,10 +65,34 @@ const log = (msg: string) => invoke("ui_log", { msg: `bubble: ${msg}` }).catch((
 document.addEventListener("visibilitychange", () => log(`visibility=${document.visibilityState}`));
 log(`carregou, visibility=${document.visibilityState}`);
 
-function placeTail(tail: number) {
-  const x = Math.min(Math.max(tail - bubble.offsetLeft, 14), bubble.offsetWidth - 14);
-  bubble.style.setProperty("--tail", `${x}px`);
+/** Tamanho de um "pixel" do desenho do balão, em px CSS (igual ao scale do pet). */
+const PX = 2;
+/** Meia largura da pontinha (9 pixels de largura → 4,5 pixels). */
+const TAIL_HALF = 4.5 * PX;
+/** A pontinha não pode invadir os cantos em degrau (2 pixels) do balão. */
+const TAIL_MIN = TAIL_HALF + 2 * PX;
+
+/** Arredonda a largura para múltiplo de PX, para as bordas caírem na grade. */
+function snapWidth() {
+  bubble.style.width = "";
+  const w = bubble.getBoundingClientRect().width;
+  bubble.style.width = `${Math.ceil(w / PX) * PX}px`;
 }
+
+function placeTail(tail: number) {
+  const x = Math.min(Math.max(tail - bubble.offsetLeft, TAIL_MIN), bubble.offsetWidth - TAIL_MIN);
+  // Borda esquerda da pontinha em múltiplo de PX, alinhada com o balão.
+  const left = Math.round((x - TAIL_HALF) / PX) * PX;
+  bubble.style.setProperty("--tail", `${left + TAIL_HALF}px`);
+}
+
+// Garante a fonte pixel carregada antes da primeira fala, senão snapWidth()
+// mede o texto com a fonte reserva e o balão fica com a largura errada.
+await Promise.all(
+  ['16px "Pixelify Sans"', '600 16px "Pixelify Sans"', '700 32px "Pixelify Sans"'].map((f) =>
+    document.fonts.load(f),
+  ),
+).catch(() => log("fonte pixel não carregou"));
 
 await listen<BubblePayload>("bubble", ({ payload }) => {
   if (payload.visible && payload.seq !== currentSeq) {
@@ -83,6 +107,7 @@ await listen<BubblePayload>("bubble", ({ payload }) => {
       typeOut(payload.text, payload.task ?? "", payload.typeMs);
       log(`fala #${payload.seq}, visibility=${document.visibilityState}`);
     }
+    snapWidth();
   }
   if (payload.visible) placeTail(payload.tail);
   bubble.classList.toggle("hidden", !payload.visible);

@@ -2,6 +2,7 @@
 
 Lista de tarefas presa na área de trabalho + um pet que anda pela tela (sempre
 visível) e, de tempos em tempos, lembra da **primeira tarefa pendente** da lista.
+Tudo em pixel art: o pet, o balão de fala e a lista.
 
 Windows 10/11 · Tauri 2 (Rust + TypeScript/Vite).
 
@@ -15,6 +16,11 @@ npm run tauri build    # instalador em src-tauri/target/release/bundle/nsis
 
 Requisitos: Node, Rust (rustup) e Visual Studio Build Tools com "C++ para desktop".
 
+A primeira compilação do Rust demora alguns minutos; as seguintes são rápidas.
+O app não abre uma janela comum: aparece a lista na área de trabalho, o pet em
+cima da barra de tarefas e um ícone na bandeja. Para ver o balão sem esperar o
+intervalo, use **Lembrar agora** na bandeja; para fechar, **Sair**.
+
 ## Como usar
 
 - **Objetivos do dia** (canto superior direito): Enter adiciona, duplo clique
@@ -26,7 +32,9 @@ Requisitos: Node, Rust (rustup) e Visual Studio Build Tools com "C++ para deskto
   pegá-lo com o mouse e arremessá-lo.
 - **Bandeja** (ícone perto do relógio): Lembrar agora, Pausar lembretes,
   Esconder o pet, Sair.
-- Dados em `%APPDATA%\com.tomotask.app\data.json`.
+- Dados em `%APPDATA%\com.tomotask.app\data.json`. Quem usava a versão com o
+  nome antigo (PettyTask) tem os dados copiados de `com.pettytask.app` na
+  primeira execução; a pasta antiga fica como backup.
 
 ## Estrutura
 
@@ -37,9 +45,13 @@ src-tauri/src/
   win.rs       chamadas Win32 (área útil, mouse, tela cheia, z-order)
   store.rs     tarefas + configurações (JSON)
   commands.rs  comandos chamados pelo widget
-src/           widget.ts, pet.ts (só desenha), bubble.ts (balão)
+src/
+  widget.ts/.css  lista de tarefas
+  pet.ts          só desenha o frame que o Rust manda
+  bubble.ts       balão de fala (o visual fica em bubble.html)
+  pixel.css       base pixel art do widget e do balão: fonte e moldura
 public/pet/    sheet.png (spritesheet) + pet.json (animações e comportamentos)
-public/fonts/  Pixelify Sans, fonte pixel do balão (licença SIL OFL)
+public/fonts/  Pixelify Sans, fonte pixel do widget e do balão (licença SIL OFL)
 scripts/gen-placeholder.mjs   gera o pet placeholder
 ```
 
